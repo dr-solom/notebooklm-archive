@@ -22,6 +22,7 @@
   summary      سطر أو اتنين شرح
   note         ملاحظة تظهر تحت المشغل — اختياري
 """
+import hashlib
 import html
 import json
 import os
@@ -46,7 +47,7 @@ HEAD = """<!doctype html>
 {extra_meta}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{root}assets/style.css">
+<link rel="stylesheet" href="{root}assets/style.css?v={cssv}">
 </head>
 <body>
 <header>
@@ -61,6 +62,11 @@ FOOT = """  <footer>{site} · {tagline}<br>كل اللي بيتعمل في نو�
 </body>
 </html>
 """
+
+
+def css_version():
+    with open(os.path.join(ROOT, "assets", "style.css"), "rb") as fh:
+        return hashlib.md5(fh.read()).hexdigest()[:8]
 
 
 def esc(text):
@@ -111,12 +117,13 @@ def render_index(site, items):
         group = by_nb[nb]
         cards = []
         for it in group:
+            excerpt = ('<p class="excerpt">%s</p>' % esc(it["summary"])) if it.get("summary") else ""
             cards.append(
-                '<a class="item" href="watch/%s.html">%s<div class="body"><h3>%s</h3>%s</div></a>'
-                % (esc(it["id"]), thumb(it), esc(it["title"]), chips(it))
+                '<a class="item" href="watch/%s.html">%s<div class="body"><h3>%s</h3>%s%s</div></a>'
+                % (esc(it["id"]), thumb(it), esc(it["title"]), excerpt, chips(it))
             )
         sections.append(
-            '<h2>%s <span class="count">%s</span></h2>\n  <div class="shelf">\n    %s\n  </div>'
+            '<h2>دفتر %s <span class="count">%s</span></h2>\n  <div class="shelf">\n    %s\n  </div>'
             % (esc(nb), count_label(len(group)), "\n    ".join(cards))
         )
 
@@ -126,18 +133,19 @@ def render_index(site, items):
     body = (
         '<div class="hero">\n'
         '    <h1>%s<span class="under"></span></h1>\n'
-        '    <p class="lead">كل اللي بيطلع من نوت بوك — فيديوهات وملخصات وخرايط — محفوظ هنا في مكان واحد، '
+        '    <p class="lead">كل اللي بيطلع من نوت بوك — فيديوهات وملخصات وخرائط — محفوظ هنا في مكان واحد، '
         'بعيد خالص عن مواقع الشرح والكتب.</p>\n'
         '  </div>\n  '
     ) % esc(site["name"]) + "\n  ".join(sections) + "\n"
 
-    desc = "أرشيف شغل NotebookLM: فيديوهات وملخصات وخرايط محفوظة في مكان واحد."
+    desc = "أرشيف شغل NotebookLM: فيديوهات وملخصات وخرائط محفوظة في مكان واحد."
     head = HEAD.format(
         title=esc(site["name"] + " · " + site["tagline"]),
         desc=esc(desc),
         site=esc(site["name"]),
         tagline=esc(site["tagline"]),
         root="",
+        cssv=css_version(),
         extra_meta="",
     )
     return head + body + FOOT.format(site=esc(site["name"]), tagline=esc(site["tagline"]))
@@ -154,6 +162,7 @@ def render_item(site, item):
         site=esc(site["name"]),
         tagline=esc(site["tagline"]),
         root=root,
+        cssv=css_version(),
         extra_meta=og_img,
     )
 
