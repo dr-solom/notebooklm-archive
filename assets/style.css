@@ -30,13 +30,13 @@ h1 .under{display:block; width:110px; height:5px; background:var(--red); margin-
 h2{font-family:"Noto Kufi Arabic",sans-serif; font-size:clamp(20px,5vw,26px); margin:34px 0 4px}
 h2 .count{color:var(--ink2); font-size:15px; font-weight:400; font-family:"Noto Naskh Arabic",sans-serif; margin-inline-start:8px}
 .sub{color:var(--ink2); font-size:15px; margin:0 0 14px; line-height:1.8}
-.shelf{display:grid; grid-template-columns:repeat(auto-fill,minmax(258px,1fr)); gap:14px}
+.shelf{display:flex; flex-direction:column; gap:12px}
 .item{
-  display:block; background:var(--card); border:1px solid var(--edge); border-radius:14px;
+  display:flex; align-items:stretch; background:var(--card); border:1px solid var(--edge); border-radius:14px;
   overflow:hidden; color:var(--ink); transition:transform .12s ease, border-color .12s ease;
 }
 .item:hover{transform:translateY(-2px); border-color:var(--green)}
-.thumb{position:relative; aspect-ratio:16/9; background:#1c1b19; overflow:hidden}
+.thumb{position:relative; flex:0 0 264px; aspect-ratio:16/9; background:#1c1b19; overflow:hidden}
 .thumb img{width:100%; height:100%; object-fit:cover; display:block}
 .thumb .play{position:absolute; inset:0; display:grid; place-items:center}
 .thumb .play span{
@@ -47,8 +47,9 @@ h2 .count{color:var(--ink2); font-size:15px; font-weight:400; font-family:"Noto 
   position:absolute; inset-inline-start:8px; bottom:8px; background:rgba(28,27,25,.82); color:#fff;
   border-radius:6px; padding:2px 8px; font-family:"Noto Kufi Arabic",sans-serif; font-size:12px; direction:ltr;
 }
-.item .body{padding:12px 14px 14px}
-.item h3{margin:0 0 8px; font-family:"Noto Kufi Arabic",sans-serif; font-size:17px; line-height:1.5}
+.item .body{flex:1 1 auto; display:flex; flex-direction:column; justify-content:center; padding:14px 18px}
+.item h3{margin:0 0 10px; font-family:"Noto Kufi Arabic",sans-serif; font-size:19px; line-height:1.5}
+.item .excerpt{margin:0 0 10px; font-size:15px; line-height:1.8; color:var(--ink2)}
 .meta{display:flex; flex-wrap:wrap; gap:6px}
 .chip{
   background:var(--paper2); border:1px solid var(--line); border-radius:999px; padding:2px 10px;
@@ -77,6 +78,12 @@ video{display:block; width:100%; height:auto; background:#1c1b19}
 .back{display:inline-block; margin:18px 0 0; font-family:"Noto Kufi Arabic",sans-serif; font-size:14px; color:var(--ink2)}
 .empty{background:var(--card); border:1px dashed var(--edge); border-radius:14px; padding:22px; color:var(--ink2); font-size:16px}
 footer{margin-top:44px; padding-top:18px; border-top:1px dashed var(--edge); color:var(--ink2); font-size:14px; line-height:1.9}
+@media(max-width:640px){
+  .item{flex-direction:column}
+  .thumb{flex:0 0 auto; width:100%}
+  .item .body{padding:12px 14px 14px}
+  .item h3{font-size:17px}
+}
 @media(max-width:480px){
   .info dl{grid-template-columns:1fr}
   .info dt{border-bottom:0; padding-bottom:0}
