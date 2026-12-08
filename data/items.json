@@ -1,0 +1,26 @@
+{
+  "site": {
+    "name": "أرشيف نوت بوك",
+    "tagline": "شغل NotebookLM في مكان واحد",
+    "base_url": "https://dr-solom.github.io/notebooklm-archive/"
+  },
+  "items": [
+    {
+      "id": "elasticity",
+      "kind": "فيديو",
+      "kind_badge": "Video Overview",
+      "title": "شرح تفصيلي للمرونة",
+      "notebook": "اقتصاد جزئي",
+      "date": "2026-12-08",
+      "date_label": "8 ديسمبر 2026",
+      "duration": "7:31",
+      "duration_sec": 451,
+      "file": "videos/elasticity.mp4",
+      "poster": "posters/elasticity.jpg",
+      "size_label": "43.6 ميجا",
+      "dims": "1280×720",
+      "summary": "فيديو أنيمي بالمصري بيشرح المرونة من أولها لآخرها: مرونة الطلب السعرية، طرق حسابها، الحالات الخمس، وعلاقتها بالإيراد الكلي، ثم مرونة الدخل والمرونة التقاطعية ومرونة العرض.",
+      "note": "الفيديو طالع من نوت بوك زي ما هو. فيه علامة مائية صغيرة من Gemini في الركن اليمين تحت، ومش بنشيلها."
+    }
+  ]
+}
