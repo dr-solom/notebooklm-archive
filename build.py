@@ -57,8 +57,9 @@ HEAD = """<!doctype html>
 <div class="wrap">
 """
 
-FOOT = """  <footer>{site} · {tagline}<br>كل اللي بيتعمل في نوت بوك بيتحفظ هنا، بعيد عن مواقع الشرح.<div class="credit" dir="ltr">Made by Dr. Islam Al-Zuhairi</div></footer>
+FOOT = """  <footer>{site} · {tagline}<br>كل اللي بيتعمل في نوت بوك بيتحفظ هنا، بعيد عن مواقع الشرح.</footer>
 </div>
+<div class="credit" dir="ltr">Made by Dr. Islam Al-Zuhairi</div>
 </body>
 </html>
 """
