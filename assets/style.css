@@ -1,0 +1,110 @@
+:root{
+  --paper:#fbf6e9; --paper2:#f6efdd; --ink:#2a2825; --ink2:#6b665c;
+  --red:#b23a2e; --green:#1f6b4f; --green2:#18523d; --ochre:#c98a2e;
+  --line:#e7ddc6; --card:#fffcf3; --edge:#d6c9ac;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif;
+  background-image:repeating-linear-gradient(to bottom,transparent 0 45px,var(--line) 45px 46px);
+  background-position:0 96px;
+}
+a{color:var(--green); text-decoration:none}
+.wrap{max-width:1000px; margin:0 auto; padding:0 16px 64px}
+header{
+  background:var(--paper2); border-bottom:2px solid var(--edge); position:sticky; top:0; z-index:5;
+  padding:10px 16px; display:flex; align-items:center; gap:12px;
+}
+.stamp{
+  border:2px solid var(--red); color:var(--red); border-radius:8px; padding:4px 12px;
+  font-family:"Noto Kufi Arabic",sans-serif; font-size:14px; font-weight:700; letter-spacing:.5px;
+}
+header .brand{font-family:"Noto Kufi Arabic",sans-serif; font-weight:700; font-size:18px}
+header .brand small{display:block; font-weight:400; font-size:12px; color:var(--ink2); font-family:"Noto Naskh Arabic",sans-serif}
+.hero{padding:26px 0 6px}
+h1{font-family:"Noto Kufi Arabic",sans-serif; font-size:clamp(30px,8vw,54px); margin:0 0 6px; line-height:1.15}
+h1 .under{display:block; width:110px; height:5px; background:var(--red); margin-top:10px; border-radius:3px}
+.lead{font-size:clamp(16px,4.2vw,20px); color:var(--ink2); margin:14px 0 0; line-height:1.9}
+h2{font-family:"Noto Kufi Arabic",sans-serif; font-size:clamp(20px,5vw,26px); margin:34px 0 4px}
+h2 .count{color:var(--ink2); font-size:15px; font-weight:400; font-family:"Noto Naskh Arabic",sans-serif; margin-inline-start:8px}
+.sub{color:var(--ink2); font-size:15px; margin:0 0 14px; line-height:1.8}
+.shelf{display:flex; flex-direction:column; gap:12px}
+.item{
+  display:flex; align-items:stretch; background:var(--card); border:1px solid var(--edge); border-radius:14px;
+  overflow:hidden; color:var(--ink); transition:transform .12s ease, border-color .12s ease;
+}
+.item:hover{transform:translateY(-2px); border-color:var(--green)}
+.thumb{position:relative; flex:0 0 264px; aspect-ratio:16/9; background:#1c1b19; overflow:hidden}
+.thumb img{width:100%; height:100%; object-fit:cover; display:block}
+.thumb .play{position:absolute; inset:0; display:grid; place-items:center}
+.thumb .play span{
+  width:54px; height:54px; border-radius:50%; background:rgba(178,58,46,.92);
+  display:grid; place-items:center; color:#fff; font-size:18px; padding-inline-start:4px;
+}
+.thumb .dur{
+  position:absolute; inset-inline-start:8px; bottom:8px; background:rgba(28,27,25,.82); color:#fff;
+  border-radius:6px; padding:2px 8px; font-family:"Noto Kufi Arabic",sans-serif; font-size:12px; direction:ltr;
+}
+.item .body{flex:1 1 auto; display:flex; flex-direction:column; justify-content:center; padding:14px 18px}
+.item h3{margin:0 0 10px; font-family:"Noto Kufi Arabic",sans-serif; font-size:19px; line-height:1.5}
+.item .excerpt{margin:0 0 10px; font-size:15px; line-height:1.8; color:var(--ink2)}
+.meta{display:flex; flex-wrap:wrap; gap:6px}
+.chip{
+  background:var(--paper2); border:1px solid var(--line); border-radius:999px; padding:2px 10px;
+  font-family:"Noto Kufi Arabic",sans-serif; font-size:12px; color:var(--ink2);
+}
+.chip.hot{background:#fdf1ef; border-color:#f0cfc9; color:var(--red)}
+.player{
+  margin:20px 0 10px; border-radius:16px; overflow:hidden; border:2px solid var(--edge);
+  background:#1c1b19; box-shadow:0 10px 30px rgba(90,78,52,.16);
+}
+video{display:block; width:100%; height:auto; background:#1c1b19}
+.info{background:var(--card); border:1px solid var(--edge); border-radius:14px; padding:2px 16px; margin:16px 0}
+.info dl{margin:0; display:grid; grid-template-columns:auto 1fr}
+.info dt{color:var(--ink2); padding:10px 0; font-size:15px; border-bottom:1px solid #ece1c8}
+.info dd{margin:0; padding:10px 14px 10px 0; font-size:16px; border-bottom:1px solid #ece1c8}
+.info dt:nth-last-of-type(1),.info dd:nth-last-of-type(1){border-bottom:0}
+.note{
+  background:#fdf6e6; border:1px solid #e8d7a8; border-inline-start:5px solid var(--ochre);
+  border-radius:12px; padding:12px 14px; font-size:15px; line-height:1.9; color:#6a5a2e; margin:16px 0;
+}
+.btn{
+  display:inline-block; background:var(--green); color:#fff; border-radius:12px; padding:11px 20px;
+  font-family:"Noto Kufi Arabic",sans-serif; font-size:15px;
+}
+.btn.ghost{background:transparent; color:var(--green); border:2px solid var(--green)}
+.back{display:inline-block; margin:18px 0 0; font-family:"Noto Kufi Arabic",sans-serif; font-size:14px; color:var(--ink2)}
+.empty{background:var(--card); border:1px dashed var(--edge); border-radius:14px; padding:22px; color:var(--ink2); font-size:16px}
+.credit{margin:0; padding:16px 16px calc(22px + env(safe-area-inset-bottom)); text-align:center; font-size:13px; letter-spacing:.02em; color:var(--ink2); opacity:.8; overflow-wrap:anywhere}
+footer{margin-top:44px; padding-top:18px; border-top:1px dashed var(--edge); color:var(--ink2); font-size:14px; line-height:1.9}
+@media(max-width:640px){
+  .item{flex-direction:column}
+  .thumb{flex:0 0 auto; width:100%}
+  .item .body{padding:12px 14px 14px}
+  .item h3{font-size:17px}
+}
+@media(max-width:480px){
+  .info dl{grid-template-columns:1fr}
+  .info dt{border-bottom:0; padding-bottom:0}
+  .info dd{padding:2px 0 10px; border-bottom:1px solid #ece1c8}
+}
+
+/* --- books / playlist (added) --- */
+.books{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; margin:22px 0}
+.book{display:flex; flex-direction:column; background:var(--card); border:1px solid var(--edge); border-radius:16px; overflow:hidden; color:var(--ink); transition:transform .12s ease, border-color .12s ease}
+.book:hover{transform:translateY(-3px); border-color:var(--green)}
+.book .cover{position:relative; aspect-ratio:16/9; background:#1c1b19}
+.book .cover img{width:100%; height:100%; object-fit:cover; display:block}
+.book .cover .stack{position:absolute; inset-inline-start:10px; bottom:10px; background:rgba(28,27,25,.85); color:#fff; border-radius:8px; padding:3px 10px; font-family:"Noto Kufi Arabic",sans-serif; font-size:13px}
+.book .bbody{padding:14px 16px 16px}
+.book h3{margin:0 0 8px; font-family:"Noto Kufi Arabic",sans-serif; font-size:20px; line-height:1.5}
+.book p{margin:0 0 12px; font-size:15px; line-height:1.8; color:var(--ink2)}
+.book .go{font-family:"Noto Kufi Arabic",sans-serif; font-size:14px; color:var(--green)}
+.num{flex:0 0 46px; display:grid; place-items:center; background:var(--paper2); border-inline-end:1px solid var(--line); font-family:"Noto Kufi Arabic",sans-serif; font-weight:700; font-size:20px; color:var(--red)}
+.pager{display:flex; gap:10px; flex-wrap:wrap; margin:18px 0 6px}
+.pager a{flex:1 1 220px}
+.crumbs{margin:18px 0 0; font-family:"Noto Kufi Arabic",sans-serif; font-size:14px; color:var(--ink2)}
+.crumbs a{color:var(--green)}
+@media (max-width:560px){.item{flex-direction:column}.thumb{flex:none; width:100%}.num{flex:none; padding:6px 0; border-inline-end:0; border-bottom:1px solid var(--line); justify-content:start; padding-inline-start:16px}}
